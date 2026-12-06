@@ -74,6 +74,15 @@ public class Expedition{
 
 		Random randomSeedTime = new Random(System.currentTimeMillis());
 
+		placeTile(randomSeedTime, 'X');
+		placeTile(randomSeedTime, 'R');
+		placeTile(randomSeedTime, 'R');
+		placeTile(randomSeedTime, 'R');
+		placeTile(randomSeedTime, 'H');
+		placeTile(randomSeedTime, 'H');
+		placeTile(randomSeedTime, 'H');
+		placeTile(randomSeedTime, 'C');
+
 		return true;
 	}
 
@@ -90,5 +99,27 @@ public class Expedition{
 		}
 	}
 
+	public String renderMap(){
 
+		if (status.equals("NOT_STARTED")) {
+			return "";
+		}
+
+		String output = "";
+
+		for (int i=0;i<map.length ;i++ ) {
+			if (i>0) output += "\n"; 
+
+			for (int j=0;j<map[0].length ;j++ ) {
+				if (j>0) output += " ";
+				if (i == row && column == j) {
+					output += '@';
+				} else{
+					output += map[i][j];
+				}
+			}
+		}
+
+		return output;
+	}
 }
