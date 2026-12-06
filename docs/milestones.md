@@ -14,6 +14,7 @@
 3. Added methods for ResultStore.java.
 4. Added placeTile() method in Expedition.java.
 5. Added renderMap() method in Expedition.java.
+5. Added move() method in Expedition.java.
 
 # Known problems:
 1. If the user inputs ' 1' instead of '1' the program doesn't understand that the player actually wants to start a new game.

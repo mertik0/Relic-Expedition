@@ -122,4 +122,35 @@ public class Expedition{
 
 		return output;
 	}
+
+	public String move(String direction){
+
+		if (!status.equals("ACTIVE")) return "NOT_ACTIVE";
+		if (direction == null) return "INVALID_COMMAND";
+		if (direction.equals("R") || direction.equals("L") || direction.equals("U") || direction.equals("D")) {
+			int targetRow=row;
+			int targetColumn=column;
+			if (direction.equals("R")) targetColumn++;
+			if (direction.equals("L")) targetColumn--;
+			if (direction.equals("U")) targetRow--;
+			if (direction.equals("D")) targetRow++;
+			if (targetRow < 0 || targetColumn < 0 || targetRow >= map.length || targetColumn >= map[0].length) return "BLOCKED";
+
+			row = targetRow;
+			column = targetColumn;
+			moves++;
+			energy--;
+
+			if (energy == 0) {
+				status = "DEFEAT";
+				return "DEFEAT";
+			}
+		
+		} else{
+			return "INVALID_COMMAND";
+		}
+
+		return "MOVED";
+	}
+
 }
