@@ -1,3 +1,5 @@
+import java.util.Random;
+
 public class Expedition{
 	
 	private char[][] map = new char[0][0];
@@ -70,7 +72,22 @@ public class Expedition{
 		moves = 0;
 		status = "ACTIVE";
 
+		Random randomSeedTime = new Random(System.currentTimeMillis());
+
 		return true;
+	}
+
+	private void placeTile(Random random, char tile) {
+
+		while(true){
+			int randomRow = random.nextInt(map.length);
+			int randomColumn = random.nextInt(map[0].length);
+
+			if (map[randomRow][randomColumn] == '.') {
+				map[randomRow][randomColumn] = tile;
+				break;
+			}
+		}
 	}
 
 
