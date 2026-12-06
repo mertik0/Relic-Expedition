@@ -176,6 +176,16 @@ public class Expedition{
 			return "DEFEAT";
 		}
 
+		if (spot == 'X') {
+			if (collectedRelics == requiredRelics) {
+				status = "VICTORY";
+				return "VICTORY";	
+			} else {
+				status = "ABANDONED";
+				return "ABANDONED";
+			}
+		}
+
 		return "MOVED";
 	}
 
