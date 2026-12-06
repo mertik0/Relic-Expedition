@@ -50,5 +50,28 @@ public class Expedition{
 		return (100 * collectedRelics + 5 * energy);
 	}
 
+	public boolean startNewGame(int rows, int cols){
+		if (rows < 5 || rows > 12 || cols <5 || cols > 12) return false;
+
+		map = new char[rows][cols];
+		for (int i = 0;i<rows ;i++ ) {
+			for (int j = 0;j<cols ;j++ ) {
+				map[i][j] = '.';
+			}
+		}
+
+		map[0][0] = 'S';
+		row = 0;
+		column = 0;
+		maxEnergy = 4*rows*cols;
+		energy = maxEnergy;
+		requiredRelics = 3;
+		collectedRelics = 0;
+		moves = 0;
+		status = "ACTIVE";
+
+		return true;
+	}
+
 
 }

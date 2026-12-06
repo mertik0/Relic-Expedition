@@ -10,6 +10,7 @@
 # 6 December, 2026
 
 1. Added getter methods in Expedition.java.
+2. Added startNewGame method in Expedition.java that sets variables before the game.
 
 # Known problems:
 1. If the user inputs ' 1' instead of '1' the program doesn't understand that the player actually wants to start a new game.
