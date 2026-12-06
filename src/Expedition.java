@@ -145,9 +145,35 @@ public class Expedition{
 				status = "DEFEAT";
 				return "DEFEAT";
 			}
-		
+
 		} else{
 			return "INVALID_COMMAND";
+		}
+
+		char spot = map[row][column];
+
+		if (spot == 'R') {
+			collectedRelics++;
+			map[row][column] = '.';	
+		}
+
+		if (spot == 'H') {
+			energy -= 2;
+		}
+
+		if (spot == 'C') {
+			if (energy+5>=maxEnergy) {
+				energy=maxEnergy;
+			} else{
+				energy += 5;
+			}
+			map[row][column] = '.';	
+		}
+
+		if (energy <= 0){
+			energy = 0;
+			status = "DEFEAT";
+			return "DEFEAT";
 		}
 
 		return "MOVED";
