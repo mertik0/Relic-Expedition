@@ -7,6 +7,10 @@
 5. Declared and initialized private variables in Expedition.java and created public Expedition()
 6. Wrote the milestones.txt file.
 
+# 6 December, 2026
+
+1. Added getter methods in Expedition.java.
+
 # Known problems:
 1. If the user inputs ' 1' instead of '1' the program doesn't understand that the player actually wants to start a new game.
 
