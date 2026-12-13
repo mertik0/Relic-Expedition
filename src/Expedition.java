@@ -99,6 +99,17 @@ public class Expedition{
 		}
 	}
 
+	public char[][] getMap(){
+		char[][] getMP = new char[map.length][];
+		for (int row=0;row<map.length;row++) {
+			getMP[row] = new char[map[row].length];
+			for (int column=0;column<map[row].length;column++) {
+				getMP[row][column] = map[row][column];
+			}
+		}
+		return getMP;
+	}
+
 	public String renderMap(){
 
 		if (status.equals("NOT_STARTED")) {
