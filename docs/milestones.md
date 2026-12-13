@@ -17,6 +17,9 @@
 5. Added move() method in Expedition.java.
 6. Finished game loop in Main.java
 
+## 13 December, 2026
+1. Added getMap() method.
+
 # Known problems:
 1. If the user inputs ' 1' instead of '1' the program doesn't understand that the player actually wants to start a new game.
 
