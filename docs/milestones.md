@@ -32,4 +32,4 @@
 1. I decided that in order to prevent crashing when the program asks the user to input 1 and 2, and the user gives a non-numerical input such as 'abc', I made the scanner get a string value since strings can hold numerical and string values.
 
 # Assistance:
-1. I used AI only and only for walking me through the pdf, describing in detail that what I should do for each stage.
+1. I used Claude for walking me through the PDF, describing in detail that what I should do for each stage/method, helping me spot my mistakes, occasionally helping me with code lines which I used as an example. All relevant assistances will be submitted in the final report.
