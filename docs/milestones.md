@@ -22,6 +22,7 @@
 
 ## 27 December, 2026
 1. Added execute() method.
+2. Added isValidName() and isValidOutcome() methods.
 
 # Known problems:
 1. If the user inputs ' 1' instead of '1' the program doesn't understand that the player actually wants to start a new game.

@@ -13,5 +13,29 @@ public class ResultStore{
 		return false;
 	}
 
-	
+	private static boolean isValidName(String name){
+		if (name == null) {
+			return false;
+		}
+		if (name.length() < 1 || name.length() > 20) {
+			return false;
+		}
+		for (int i =0;i<name.length() ;i++ ) {
+			char letter = name.charAt(i);
+			if (!((letter >= 'a' && letter <= 'z') || (letter >= 'A' && letter <= 'Z') || (letter >= '0' && letter <= '9') || letter=='_' || letter=='-' )) {
+				return false;				
+			}
+		}
+		return true;
+	}
+
+	private static boolean isValidOutcome(String outcome){
+		if (outcome == null) {
+			return false;
+		}
+		if (outcome.equals("VICTORY") || outcome.equals("DEFEAT") || outcome.equals("ABANDONED")) {
+			return true;
+		}
+		return false;
+	}
 }
