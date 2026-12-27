@@ -32,4 +32,4 @@
 1. I decided that in order to prevent crashing when the program asks the user to input 1 and 2, and the user gives a non-numerical input such as 'abc', I made the scanner get a string value since strings can hold numerical and string values.
 
 # Assistance:
-1. I googled how can i compare string values in an if block. (string.equals("1)) 
+1. I used AI only and only for walking me through the pdf, describing in detail that what I should do for each stage.
