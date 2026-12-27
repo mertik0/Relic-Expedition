@@ -10,6 +10,21 @@ public class ResultStore{
 	}
 
 	public static boolean appendResult(String path, String name, int score, String outcome){
+		if (path == null) {
+			return false;
+		}
+		if (path.trim().equals("")) {
+			return false;
+		}
+		if (!isValidName(name)) {
+			return false;
+		}
+		if (score < 0) {
+			return false;
+		}
+		if (!isValidOutcome(outcome)) {
+			return false;
+		}
 		return false;
 	}
 
