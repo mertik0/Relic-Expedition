@@ -1,4 +1,5 @@
 import java.util.Random;
+import java.util.Locale;
 
 public class Expedition{
 	
@@ -198,6 +199,52 @@ public class Expedition{
 		}
 
 		return "MOVED";
+	}
+
+	public String execute(String command){
+
+		if (command == null || command.equals("")) {
+			return "INVALID_COMMAND";
+		}
+
+		String cmd = command.trim().toLowerCase(Locale.ROOT);
+		if (cmd.equals("status")) {
+			return getStatus();
+		}
+		
+		if (cmd.equals("map")) {
+			return renderMap();
+		}
+		
+		if (cmd.equals("help")) {
+			return "U D L R status map help quit";
+		}
+
+		if (cmd.equals("quit")) {
+			if (getStatus().equals("ACTIVE")) {
+				status = "ABANDONED";
+				return "QUIT";
+			}
+			return "NOT_ACTIVE";
+		}
+
+		if (cmd.equals("u")) {
+			return move("U");
+		}
+
+		if (cmd.equals("d")) {
+			return move("D");
+		}
+
+		if (cmd.equals("l")) {
+			return move("L");
+		}
+
+		if (cmd.equals("r")) {
+			return move("R");
+		}
+		
+		return "INVALID_COMMAND";
 	}
 
 }
