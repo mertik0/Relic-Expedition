@@ -206,21 +206,21 @@ public class Expedition{
 		if (command == null || command.equals("")) {
 			return "INVALID_COMMAND";
 		}
-
-		String cmd = command.trim().toLowerCase(Locale.ROOT);
-		if (cmd.equals("status")) {
+		
+		String cleanCommand = command.trim().toLowerCase(Locale.ROOT);
+		if (cleanCommand.equals("status")) {
 			return getStatus();
 		}
 		
-		if (cmd.equals("map")) {
+		if (cleanCommand.equals("map")) {
 			return renderMap();
 		}
 		
-		if (cmd.equals("help")) {
+		if (cleanCommand.equals("help")) {
 			return "U D L R status map help quit";
 		}
 
-		if (cmd.equals("quit")) {
+		if (cleanCommand.equals("quit")) {
 			if (getStatus().equals("ACTIVE")) {
 				status = "ABANDONED";
 				return "QUIT";
@@ -228,19 +228,19 @@ public class Expedition{
 			return "NOT_ACTIVE";
 		}
 
-		if (cmd.equals("u")) {
+		if (cleanCommand.equals("u")) {
 			return move("U");
 		}
 
-		if (cmd.equals("d")) {
+		if (cleanCommand.equals("d")) {
 			return move("D");
 		}
 
-		if (cmd.equals("l")) {
+		if (cleanCommand.equals("l")) {
 			return move("L");
 		}
 
-		if (cmd.equals("r")) {
+		if (cleanCommand.equals("r")) {
 			return move("R");
 		}
 		
