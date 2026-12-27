@@ -1,3 +1,8 @@
+import java.io.FileWriter;
+import java.io.IOException;
+
+
+
 public class ResultStore{
 
 	public static String[][] loadRecords(String path){
@@ -25,7 +30,14 @@ public class ResultStore{
 		if (!isValidOutcome(outcome)) {
 			return false;
 		}
-		return false;
+
+		try(FileWriter fileWriter = new FileWriter(path, true)){
+			fileWriter.write(name+"|"+score+"|"+outcome+"\n");
+			return true;
+		} catch (IOException e){
+			return false;
+		}
+
 	}
 
 	private static boolean isValidName(String name){
