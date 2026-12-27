@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.io.File;
 
 public class Main{
 	public static void main(String[] args){
@@ -23,16 +24,23 @@ public class Main{
 					while(game.getStatus().equals("ACTIVE")){
 						System.out.println(game.renderMap());
 						System.out.println("Energy: " +game.getEnergy() + "/" + game.getMaxEnergy() +" Relics: " +game.getCollectedRelics() +"/" +game.getRequiredRelics()+" Moves: "+ game.getMoves());
-						System.out.println("Move where? (L, R, U, D)");
-						String moveWhere = sc.nextLine();
-						String result = game.move(moveWhere);
-						if (result.equals("BLOCKED")) System.out.println("BLOCKED");
-						if (result.equals("INVALID_COMMAND")) System.out.println("Enter L, R, U or D");
+						System.out.println("Enter a command: U, D, L, R, status, map, help, quit");
+						String result = game.execute(sc.nextLine());
+						if (!result.equals("MOVED")){
+							System.Out.println(result);
+						}
 
 					}
 					System.out.println(game.renderMap());
 					System.out.println("Status: "+ game.getStatus());
 					System.out.println("Score: "+ game.getScore());
+					String name = "";
+					while(!ResultStore.isValidName(name)){
+						System.out.println("Enter your name:")
+						name = sc.nextLine();
+					}
+					new file("data").mkdirs();
+					ResultStore.appendResult("data/results.txt", name, game.getScore(), game.getStatus());
 				} else{
 					System.out.println("Row and column numbers must be between 5-12 (included).");
 				}

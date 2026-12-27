@@ -22,7 +22,8 @@
 
 ## 27 December, 2026
 1. Added execute() method on Expedition.java.
-3. Updated ResultStore.java (appendResult(), isValidName(), isValidOutcome(), isValidScore, highestwinningscore(), loadRecords() method).
+2. Updated ResultStore.java (appendResult(), isValidName(), isValidOutcome(), isValidScore, highestwinningscore(), loadRecords() method).
+3. File i/o on Main.java.
 
 # Known problems:
 1. If the user inputs ' 1' instead of '1' the program doesn't understand that the player actually wants to start a new game.
