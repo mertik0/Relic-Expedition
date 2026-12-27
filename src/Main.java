@@ -42,7 +42,7 @@ public class Main{
 					new File("data").mkdirs();
 					ResultStore.appendResult("data/results.txt", name, game.getScore(), game.getStatus());
 					String[][] records = ResultStore.loadRecords("data/results.txt");
-					int bestScore = resultScore.highestWinningScore(records);
+					int bestScore = ResultScore.highestWinningScore(records);
 					if (bestScore == -1) {
 						System.out.println("No best score available.");
 					} else{
