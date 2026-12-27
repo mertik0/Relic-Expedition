@@ -27,7 +27,7 @@ public class Main{
 						System.out.println("Enter a command: U, D, L, R, status, map, help, quit");
 						String result = game.execute(sc.nextLine());
 						if (!result.equals("MOVED")){
-							System.Out.println(result);
+							System.out.println(result);
 						}
 
 					}
@@ -36,11 +36,18 @@ public class Main{
 					System.out.println("Score: "+ game.getScore());
 					String name = "";
 					while(!ResultStore.isValidName(name)){
-						System.out.println("Enter your name:")
+						System.out.println("Enter your name:");
 						name = sc.nextLine();
 					}
-					new file("data").mkdirs();
+					new File("data").mkdirs();
 					ResultStore.appendResult("data/results.txt", name, game.getScore(), game.getStatus());
+					String[][] records = ResultStore.loadRecords("data/results.txt");
+					int bestScore = resultScore.highestWinningScore(records);
+					if (bestScore == -1) {
+						System.out.println("No best score available.");
+					} else{
+						System.out.println("Best score: "+bestScore);
+					}
 				} else{
 					System.out.println("Row and column numbers must be between 5-12 (included).");
 				}
